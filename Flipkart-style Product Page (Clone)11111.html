@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<!-- saved from url=(0097)file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/Flipkart-style%20Product%20Page%20(Clone).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flipkart-style Product Page (Clone)</title>
+  </head><body><linref="https: fonts.googleapis.com="" css2?family="Inter:wght@300;400;600;700;800&amp;display=swap&quot;" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    a{color:inherit;text-decoration:none}
+
+    .page{
+      max-width:1200px;
+      margin:24px auto;
+      padding:20px;
+      background:#fff;
+      border-radius:10px;
+      box-shadow:0 6px 24px rgba(12,20,30,0.06);
+    }
+{
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+.navbar {
+  background: #007bff;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  color: #fff;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.search-box {
+  display: flex;
+  width: 40%;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 3px 0 0 3px;
+  border: none;
+}
+
+.search-box button {
+  padding: 8px 12px;
+  background: #005fcc;
+  color: white;
+  border: none;
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.login-btn {
+  padding: 6px 15px;
+  background: #fff;
+  color: #007bff;
+  border-radius: 3px;
+  border: none;
+  font-weight: bold;
+}
+
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* MAIN MENU */
+.main-menu {
+  background: #fff;
+  border-bottom: 2px solid #ddd;
+}
+
+.main-menu ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  padding: 12px 20px;
+  font-weight:600;
+}
+
+.dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+/* MEGA MENU */
+.mega-menu {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 700px;
+  display: none;
+  background: #fff;
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.dropdown:hover .mega-menu {
+  display: flex;
+  gap: 40px;
+}
+
+.menu-column h4 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #007bff;
+}
+
+.menu-column a {
+  display: block;
+  padding: 3px 0;
+  text-decoration: none;
+  color: #333;
+}
+
+.menu-column a:hover { color: #007bff; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  .search-box, .nav-icons {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-menu ul {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    padding: 10px;
+  }
+
+  .dropdown:hover .mega-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    flex-direction: column;
+  }
+
+}
+    /* top nav bar (simple) */
+    .topbar{
+      display:flex;align-items:center;gap:16px;padding:10px 0 22px;border-bottom:1px solid #eef2f6;margin-bottom:16px
+    }
+    .brand{font-weight:700;color:#2874f0;font-size:20px}
+    .search{flex:1;display:flex}
+    .search input{flex:1;padding:10px 14px;border:1px solid #e6eef8;border-radius:6px}
+    .login{padding:8px 12px;border-radius:6px;background:#0b63e8;color:#fff;font-weight:600}
+
+    /* main layout */
+    .product-grid{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}
+
+    /* left: gallery */
+    .gallery{
+      background:#fafafa;padding:16px;border-radius:8px;border:1px solid #f0f3f7;
+      display:flex;gap:12px
+    }
+    .thumbs{width:86px;display:flex;flex-direction:column;gap:8px}
+    .thumbs button{border:1px solid transparent;background:transparent;padding:0;border-radius:6px;overflow:hidden}
+    .thumbs img{width:86px;height:86px;object-fit:cover;display:block;border-radius:6px}
+    .main-image{flex:1;display:flex;justify-content:center;align-items:center}
+    .main-image img{width:100%;max-width:320px;border-radius:8px;box-shadow:0 8px 22px rgba(11,30,60,0.06)}
+
+
+    .info{padding:8px 6px}
+    .title{font-size:20px;font-weight:700;margin-bottom:8px}
+    .meta{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .rating{background:#1a9f5a;color:#fff;padding:6px 8px;border-radius:6px;font-weight:700}
+    .reviews{color:#6b7280}
+
+    .price-row{display:flex;align-items:baseline;gap:12px;margin:18px 0}
+    .price{font-size:28px;font-weight:800}
+    .mrp{color:#888;text-decoration:line-through}
+    .badge{color:#16a34a;font-weight:700}
+
+    .stock{font-size:22px;color:#dc2626;font-weight:700;margin:14px 0}
+    .warranty{margin:12px 0;color:#374151}
+
+    /* spec chips */
+    .specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .chip{border:1px dashed #e6eef8;padding:8px 12px;border-radius:8px;color:#1f2937;font-weight:600}
+
+    /* action column */
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:12px 18px;border-radius:8px;border:1px solid transparent;font-weight:700;cursor:pointer}
+    .btn-primary{background:#2874f0;color:#fff}
+    .btn-secondary{background:#fff;color:#111;border:1px solid #d1d5db}
+
+    /* details table */
+    .details{margin-top:26px;border-top:1px solid #eef2f6;padding-top:18px;color:#374151}
+    .details-row{display:flex;gap:24px;margin-bottom:12px}
+    .details-row .k{width:160px;color:#6b7280}
+    .details-row .v{font-weight:600}
+
+    /* thumbnails vertical scrollbar style */
+    .thumbs{overflow:auto;padding-right:4px}
+    .thumbs::-webkit-scrollbar{width:6px}
+    .thumbs::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.08);border-radius:6px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .product-grid{grid-template-columns:1fr;}
+      .gallery{flex-direction:row}
+      .thumbs{flex-direction:row;width:auto}
+      .thumbs img{width:64px;height:64px}
+      .main-image img{max-width:420px}
+    }
+
+    /* small helper */
+    .muted{color:#6b7280}
+  </style>
+
+
+<header class="navbar">
+  <div class="logo">Flipkart</div>
+    <span class="explore">Explore <span class="plus">Plus</span></span>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search for products, brands &amp; more">
+    <button>Search</button>
+  </div>
+
+  <div class="nav-icons">
+    <button class="login-btn">Login</button>
+    <a class="nav-link" href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Become a Seller</a>
+    <a class="cart-link" href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Cart 🛒</a>
+  </div>
+
+  <!-- Mobile Menu Icon -->
+  <div class="menu-toggle">☰</div>
+</header>
+
+<nav class="main-menu">
+  <ul>
+    <li class="dropdown">Electronics ▼
+      <div class="mega-menu">
+        <div class="menu-column">
+          <h4>Mobiles</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Mi</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Samsung</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Realme</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Apple</a>
+        </div>
+        <div class="menu-column">
+          <h4>Laptops</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Gaming Laptops</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Tablets</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Mouse</a>
+        </div>
+        <div class="menu-column">
+          <h4>Speakers</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Bluetooth</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Soundbar</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Home Audio</a>
+        </div>
+      </div>
+    </li>
+
+    <li class="dropdown">TVs &amp; Appliances ▼
+      <div class="mega-menu">
+        <div class="menu-column">
+          <h4>Televisions</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Smart TV</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Android TV</a>
+        </div>
+        <div class="menu-column">
+          <h4>Appliances</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Refrigerator</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Washing Machine</a>
+        </div>
+      </div>
+    </li>
+
+    <li class="dropdown">Fashion ▼
+      <div class="mega-menu">
+        <div class="menu-column">
+          <h4>Men</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Shirts</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Jeans</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Shoes</a>
+        </div>
+        <div class="menu-column">
+          <h4>Women</h4>
+          <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Kurtis</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Dress</a><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Jewellery</a>
+        </div>
+      </div>
+    </li>
+
+    <li>Baby &amp; Kids</li>
+    <li>Home &amp; Furniture</li>
+    <li>Sports, Books &amp; More</li>
+
+  </ul>
+</nav>
+    <div class="product-grid">
+      <!-- left gallery -->
+      <div class="gallery">
+        <div class="thumbs" role="list">
+          <button aria-label="thumb-1"><img src="./Flipkart-style Product Page (Clone)11111_files/fk1.png" alt="thumb"></button>
+          <button aria-label="thumb-2"><img src="./Flipkart-style Product Page (Clone)11111_files/fk2 v.png" alt="thumb"></button>
+          <button aria-label="thumb-3"><img src="./Flipkart-style Product Page (Clone)11111_files/fk3.png" alt="thumb"></button>
+          <button aria-label="thumb-4"><img src="./Flipkart-style Product Page (Clone)11111_files/fk4.png" alt="thumb"></button>
+        </div>
+
+        <div class="main-image">
+          <img id="hero" src="./Flipkart-style Product Page (Clone)11111_files/fk1.png" alt="Product">
+        </div>
+      </div>
+
+      <!-- right info -->
+      <div class="info">
+        <div class="title">MOTOROLA Pad 60 Neo 8 GB RAM 128 GB ROM 11 inch with Wi-Fi+5G Tablet (PANTONE Bronze Green)</div>
+        <div class="meta">
+          <div class="rating">4.5 ★</div>
+          <div class="reviews">7,023 Ratings &amp; 612 Reviews</div>
+          <div class="muted">· Assured</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price">₹17,999</div>
+          <div class="mrp">₹28,000</div>
+          <div class="badge">35% off</div>
+        </div>
+
+        <div class="stock">Sold Out</div>
+        <div class="muted">This item is currently out of stock</div>
+
+        <div class="warranty">1 Year Comprehensive Warranty <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#">Know More</a></div>
+
+        <div class="specs">
+          <div class="chip">Connectivity: Wi‑Fi+5G</div>
+          <div class="chip">Storage: 128 GB</div>
+          <div class="chip">Ram: 8 GB</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary">Notify Me</button>
+          <button class="btn btn-secondary">Add to Wishlist</button>
+        </div>
+
+        <div class="details">
+          <div style="font-weight:700;margin-bottom:8px">Product Details</div>
+
+          <div class="details-row"><div class="k">Display</div><div class="v">11" | 90Hz | 2.5K</div></div>
+          <div class="details-row"><div class="k">Camera</div><div class="v">13MP Rear | 8MP Front</div></div>
+          <div class="details-row"><div class="k">Audio</div><div class="v">Dolby Atmos | Quad Speakers</div></div>
+          <div class="details-row"><div class="k">Included</div><div class="v">Moto Pen included in the box</div></div><div class="details-row">
+    <div class="k">Display</div>
+    <div class="v">27.94 cm (11 inch) | 2.5K Resolution | 90Hz</div>
+  </div>
+
+  <div class="details-row">
+    <div class="k">Camera</div>
+    <div class="v">8 MP Primary | 5 MP Front</div>
+  </div>
+
+  <div class="details-row">
+    <div class="k">Battery</div>
+    <div class="v">7040 mAh</div>
+  </div>
+
+  <div class="details-row">
+    <div class="k">Operating System</div>
+    <div class="v">Android 15</div>
+  </div>
+
+  <div class="details-row">
+    <div class="k">Usage</div>
+    <div class="v">Art &amp; Design, Business, Entertainment, High Processing Tasks, Reading &amp; Browsing</div>
+  </div>
+
+  <div class="details-row">
+    <div class="k">Calling</div>
+    <div class="v">Voice Call (Single SIM)</div>
+  </div>
+
+  <div class="details-row">
+    <div class="k">Processor</div>
+    <div class="v">MediaTek Dimensity 6300</div>
+  </div>
+
+  <hr style="margin:20px 0;opacity:0.2">
+
+  <div style="font-weight:700;margin-bottom:8px">Easy Payment Options</div>
+  <ul style="margin:0 0 16px 18px;color:#374151">
+    <li>EMI starting from ₹633/month</li>
+    <li>Net Banking &amp; Credit/Debit/ATM Card</li>
+    <li><a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#" style="color:#2874f0;">View Details</a></li>
+  </ul>
+
+  <div style="font-weight:700;margin-bottom:4px">Seller</div>
+  <div style="margin-bottom:10px">
+    IndiFlashMart <strong style="color:#1a9f5a;">4.6★</strong><br>
+    7 Days Replacement Policy
+  </div>
+  <a href="file:///C:/Users/Lenovo/OneDrive/Desktop/flippkart/flipkart.html#" style="color:#2874f0;display:block;margin-bottom:16px;">See other sellers</a>
+
+  <hr style="margin:20px 0;opacity:0.2">
+
+  <div style="font-weight:700;margin-bottom:8px">Product Description</div>
+  <p style="color:#374151;line-height:1.5;">
+    Immerse yourself in study, creativity, and entertainment on a stunning
+    27.94 cm (11) 2.5K display—the highest resolution in its class. Enjoy
+    crystal-clear visuals with over 3.6 million pixels, and buttery-smooth
+    scrolling thanks to a 90 Hz refresh rate. Pair it with quad speakers
+    tuned by Dolby Atmos, and everything you watch or play looks and
+    sounds its immersive best.
+  </p>
+</div>
+
+        </div>
+
+      </div>
+    
+  
+
+  <script>
+    document.querySelectorAll('.thumbs button').forEach((btn,i)=>{
+      btn.addEventListener('click',()=>{
+        const img = btn.querySelector('img').src;
+        document.getElementById('hero').src = img.replace('320x320','640x640');
+      });
+    });
+    const menuToggle = document.querySelector(".menu-toggle");
+const menuList = document.querySelector(".main-menu ul");
+
+menuToggle.addEventListener("click", () => {
+  menuList.style.display = menuList.style.display === "flex" ? "none" : "flex";
+});
+  </script>
+
+
+</linref="https:></body></html>
